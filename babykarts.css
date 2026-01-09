@@ -403,141 +403,52 @@
   }
 }
 
-/* =========================================
-   MOBILE HEADER LAYOUT wie Referenz:
-   Logo links + echtes Burger rechts (SlickNav)
-   NUR Layout, keine Farben
-   ========================================= */
+/* ==============================
+   MOBILE HEADER: Logo links + Burger rechts
+   (einziger Block, damit nix kollidiert)
+   ============================== */
 @media (max-width: 768px){
 
-  /* Fake-Burger AUS (falls du den noch drin hast) */
-  #header::after{ content: none !important; }
-
-  /* Rechte Spalte NICHT ausblenden (sonst verschwindet Burger) */
-  #header .col-lg-10{ display: block !important; }
-
-  /* Row als Topbar: links/rechts */
-  #header .row.position-relative{
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-  }
-
-  /* Logo links */
-  #header .col-lg-2{
-    flex: 0 0 auto !important;
-    max-width: none !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-  }
-
-  .header-logo{
-    margin: 0 !important;
-    padding: 0 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    transform: none !important;
-  }
-
-  .header-logo-image{
-    height: 60px !important; /* ggf. 55-70px */
-    width: auto !important;
-    margin: 0 !important;
-    display: block !important;
-  }
-
-  /* Desktop-Menü-Links aus, aber SlickNav darf bleiben */
-  #header nav#menu .menu-primary-menu-container{
-    display: none !important;
-  }
-
-  /* SlickNav Burger rechts ausrichten */
-  .slicknav_menu{
-    display: flex !important;
-    justify-content: flex-end !important;
-    align-items: center !important;
-    background: transparent !important; /* nur Layout, keine Farbe */
-    border: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  .slicknav_btn{
-    float: none !important;
-    margin: 0 !important;
-    padding: 8px 10px !important;
-  }
-
-  /* Abstand zwischen Header und dem "kartx12 + Buttons" Bereich kleiner */
-  #product-hero{
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-  }
-
-  /* falls dein Header vorher künstlich hoch war */
+  /* Header: Platz für iOS Safari/Notch */
   #header{
-    min-height: auto !important;
-    padding: 10px 0 !important;
-  }
-}
-
-/* =========================================
-   MOBILE PATCH: Logo wieder sichtbar + Burger wieder da
-   (SlickNav wenn vorhanden, sonst Fallback)
-   ========================================= */
-@media (max-width: 768px){
-
-  /* 1) Header bekommt wieder "Luft" oben (damit Logo nicht rausfliegt) */
-  #header{
-    padding-top: calc(env(safe-area-inset-top) + 14px) !important;
+    position: relative !important;
+    padding-top: calc(env(safe-area-inset-top) + 18px) !important;
     padding-bottom: 12px !important;
     min-height: auto !important;
-    position: relative !important;
     overflow: visible !important;
   }
 
-  /* 2) Negative global margins killen -> Logo bleibt im Bild */
-  .header-logo{
-    margin-top: 0 !important;          /* killt -20px */
+  /* Logo: NICHT nach oben ziehen (killt negatives margin von oben) */
+  #header .header-logo{
+    margin-top: 0 !important;
     padding: 0 !important;
-    transform: none !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: flex-start !important;
   }
 
-  .header-logo-image{
+  #header .header-logo-image{
     height: 60px !important;
     width: auto !important;
     display: block !important;
   }
 
-  /* 3) Layout links/rechts */
+  /* Layout: links Logo / rechts Burger */
   #header .row.position-relative{
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
   }
 
-  #header .col-lg-2{
-    flex: 0 0 auto !important;
-    max-width: none !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-  }
-
-  /* 4) ECHTER Burger (SlickNav) sichtbar machen, falls vorhanden */
+  /* Wenn SlickNav vorhanden ist: sichtbar + rechts oben */
   .slicknav_menu{
     display: block !important;
     position: absolute !important;
     right: 14px !important;
-    top: calc(env(safe-area-inset-top) + 14px) !important;
+    top: calc(env(safe-area-inset-top) + 24px) !important; /* Burger tiefer */
     background: transparent !important;
-    padding: 0 !important;
     margin: 0 !important;
+    padding: 0 !important;
     z-index: 2000 !important;
   }
   .slicknav_btn{
@@ -545,12 +456,12 @@
     margin: 0 !important;
   }
 
-  /* 5) Fallback-Burger (nur wenn SlickNav NICHT existiert) */
+  /* Fake-Burger nur als Fallback */
   #header::after{
     content: '☰' !important;
     position: absolute !important;
     right: 18px !important;
-    top: calc(env(safe-area-inset-top) + 26px) !important;
+    top: calc(env(safe-area-inset-top) + 32px) !important; /* Burger tiefer (+6px) */
     transform: translateY(-50%) !important;
     font-size: 28px !important;
     line-height: 1 !important;
@@ -558,38 +469,14 @@
     cursor: pointer !important;
   }
 
-  /* iOS Safari kann :has -> wenn SlickNav da ist, Fake-Burger aus */
+  /* Wenn SlickNav da ist, Fake-Burger aus */
   #header:has(.slicknav_menu)::after{
     content: none !important;
   }
 }
 @media (max-width: 768px){
-  #header .header-logo{
-    margin-top: 8px !important;
-  }
-}
-@media (max-width: 768px){
-  #header{
-    padding-top: calc(env(safe-area-inset-top) + 60px) !important;
-  }
-
-  .header-logo{
-    margin-top: 40px !important;
-  }
-}
-@media (max-width: 768px){
-  #header{
-    padding-top: calc(env(safe-area-inset-top) + 54px) !important;
-  }
-
-  .header-logo{
-    margin-top: 12px !important;
-  }
-}
-@media (max-width: 768px){
   #header::after{
-    top: calc(env(safe-area-inset-top) + 26px) !important; /* +6px */
+    font-size: 32px !important;           /* größer */
+    top: calc(env(safe-area-inset-top) + 38px) !important; /* weiter runter (+6px) */
   }
 }
-
-
